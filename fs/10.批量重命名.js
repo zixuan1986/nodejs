@@ -18,12 +18,14 @@ files.forEach((file) => {
 	// 重新拼接
 	const newName = [num, name, type].join(".");
 	if (type === "js") {
-		fs.rename(file, newName, (err) => {
-			if (err) {
-				console.log(err, "重命名失败");
-				return;
-			}
-			console.log("重命名成功");
-		});
+		// fs.rename(file, newName, (err) => {
+		// 	if (err) {
+		// 		console.log(err, "重命名失败");
+		// 		return;
+		// 	}
+		// 	console.log("重命名成功");
+		// });
+        // 或者直接这样写
+        fs.renameSync(file, newName);
 	}
 });
